@@ -1,29 +1,101 @@
 .footer {
-  padding: 16px 24px;
-  text-align: center;
-  color: var(--color-text-sub);
-  font-size: 0.8rem;
-  margin-top: 80px;
-}
-
-.nav {
-  margin-bottom: 16px;
-}
-
-.items {
+  background: var(--primary-color);
+  color: var(--primary-inverse-color);
+  padding: 2rem;
   display: flex;
-  justify-content: center;
-  gap: 40px;
-  font-size: 1rem;
-  white-space: nowrap;
+  flex-direction: column-reverse;
+  flex-shrink: 0;
 }
 
-@media (max-width: 640px) {
-  .items {
-    flex-wrap: wrap;
-    gap: 8px 0;
+.container {
+  display: contents;
+}
+
+.infoSection {
+  text-align: center;
+}
+
+.logo {
+  margin: 0;
+}
+
+.icons {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+  justify-content: center;
+}
+
+.icons li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--primary-inverse-color);
+  transition: all 0.3s ease;
+}
+
+.icons li a:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.address {
+  line-height: 1.8;
+  margin: 1rem 0;
+}
+
+.linksSection {
+  flex: 1;
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.linksSection ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.linksSection ul li a {
+  color: var(--primary-inverse-color);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.linksSection ul li a:hover {
+  opacity: 0.8;
+}
+
+@media screen and (min-width: 700px) {
+  .footer {
+    flex-direction: row;
+    gap: 4rem;
+    padding: 4rem;
   }
-  .item {
-    width: 50%;
+
+  .infoSection {
+    text-align: left;
+    width: 30%;
+  }
+
+  .icons {
+    justify-content: flex-start;
+  }
+
+  .linksSection {
+    justify-content: flex-end;
+    gap: 4rem;
+    margin-bottom: 0;
   }
 }

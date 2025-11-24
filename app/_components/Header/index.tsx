@@ -8,11 +8,11 @@ export default function Header() {
     <header className={styles.header}>
       <Link href="/" className={styles.logoLink}>
         <Image
-          src="/logo.svg"
-          alt="SIMPLE"
+          src="/logo.png"
+          alt="SAMPLE COMPANY"
+          width={200}
+          height={40}
           className={styles.logo}
-          width={348}
-          height={133}
           priority
         />
       </Link>

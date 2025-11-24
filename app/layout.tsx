@@ -1,10 +1,9 @@
 import { Metadata } from 'next';
 import Script from 'next/script';
 import { getMeta } from '@/app/_libs/microcms';
-import Footer from '@/app/_components/Footer';
-import Header from '@/app/_components/Header';
+import LavaScripts from '@/app/_components/LavaScripts';
 import './globals.css';
-import styles from './layout.module.css';
+import './custom-styles.css';
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getMeta();
@@ -34,17 +33,33 @@ type Props = {
 export default async function RootLayout({ children }: Props) {
   return (
     <html lang="ja">
-      <Script
-        type="text/javascript"
-        id="hs-script-loader"
-        async
-        defer
-        src={`//js.hs-scripts.com/${process.env.HUBSPOT_PORTAL_ID}.js`}
-      ></Script>
-      <body className={styles.body}>
-        <Header />
-        <main>{children}</main>
-        <Footer />
+      <head>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+        <link rel="stylesheet" href="/lava-assets/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="/lava-assets/css/font-awesome.css" />
+        <link rel="stylesheet" href="/lava-assets/css/templatemo-lava.css" />
+        <link rel="stylesheet" href="/lava-assets/css/owl-carousel.css" />
+      </head>
+      <body suppressHydrationWarning>
+        <div id="preloader">
+          <div className="jumper">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+        {children}
+
+        <LavaScripts />
+
+        <Script
+          type="text/javascript"
+          id="hs-script-loader"
+          async
+          defer
+          src={`//js.hs-scripts.com/${process.env.HUBSPOT_PORTAL_ID}.js`}
+        />
       </body>
     </html>
   );
